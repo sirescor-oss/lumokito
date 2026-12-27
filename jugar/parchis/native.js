@@ -33,20 +33,31 @@
   var consentInfo = null, consentWaiters = [];
   function consentDone() { consentWaiters.forEach(function (f) { f(); }); consentWaiters = []; }
 
+  var consentTries = 0, consentBusy = false;
+  function retryConsent() {
+    if (consentTries >= 5 || consentBusy) return;
+    consentTries++; consentBusy = true;
+    var fired = false;
+    var go = function () { if (fired) return; fired = true; consentBusy = false; window.removeEventListener('online', go); initAds(); };
+    window.addEventListener('online', go);
+    setTimeout(go, 60000 * consentTries);
+  }
+
   async function initAds() {
     if (!AdMob) return;
     try {
       await AdMob.initialize({ initializeForTesting: ADS.TESTING });
       // Aviso de consentimiento obligatorio en Europa (se configura en AdMob → Privacidad y mensajes)
-      var canAds = true;
+      // Sin una respuesta válida del consentimiento NO se piden anuncios; se reintenta al volver la conexión o al rato.
+      var canAds = false;
       try {
         var info = await AdMob.requestConsentInfo();
         if (info && info.isConsentFormAvailable && info.status === 'REQUIRED') {
           info = (await AdMob.showConsentForm()) || info;
         }
         consentInfo = info;
-        if (info && info.canRequestAds === false) canAds = false;
-      } catch (e) {}
+        canAds = !!info && info.canRequestAds !== false;
+      } catch (e) { retryConsent(); }
       /* iPhone: Apple obliga a preguntar antes de usar el identificador de publicidad (si dice que no, salen anuncios no personalizados) */
       if (IOS) {
         try {
@@ -56,8 +67,7 @@
       }
       adsReady = canAds;
       consentDone();
-      prepareInterstitial();
-      prepareRewarded();
+      if (adsReady) { prepareInterstitial(); prepareRewarded(); }
     } catch (e) { adsReady = false; }
   }
 

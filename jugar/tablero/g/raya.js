@@ -5,7 +5,7 @@ const D={
 es:{h3:["Tú pones ❌ y el búho ⭕. Toca una casilla vacía.","Gana quien haga tres en raya: en fila, columna o diagonal.","Si se llena el tablero sin raya, es empate."],s3:"El de toda la vida, en 3×3",
     h4:["Tú juegas con las fichas rojas y el búho con las amarillas.","Toca una columna: la ficha cae hasta abajo del todo.","Gana quien junte cuatro seguidas: en horizontal, vertical o diagonal."],s4:"Deja caer las fichas y junta cuatro"},
 en:{h3:["You play ❌ and the owl plays ⭕. Tap an empty square.","Get three in a row — across, down or diagonally — to win.","If the board fills up with no line, it's a draw."],s3:"The classic 3×3 game",
-    h4:["You play red, the owl plays yellow.","Tap a column: the disc drops to the lowest free space.","Connect four in a row — across, down or diagonally — to win."],s4:"Drop discs and connect four"},
+    h4:["You play red, the owl plays yellow.","Tap a column: the disc drops to the lowest free space.","Line up four in a row — across, down or diagonally — to win."],s4:"Drop discs and connect four"},
 pt:{h3:["Você joga com ❌ e a coruja com ⭕. Toque numa casa vazia.","Ganha quem fizer três em linha: na horizontal, vertical ou diagonal.","Se o tabuleiro encher sem linha, é empate."],s3:"O clássico 3×3",
     h4:["Você joga com as vermelhas e a coruja com as amarelas.","Toque numa coluna: a peça cai até embaixo.","Ganha quem juntar quatro seguidas em qualquer direção."],s4:"Solte as peças e junte quatro"},
 it:{h3:["Tu giochi ❌ e il gufo ⭕. Tocca una casella vuota.","Vince chi fa tris: in riga, colonna o diagonale.","Se la griglia si riempie senza tris, è pareggio."],s3:"Il classico 3×3",

@@ -187,6 +187,14 @@ function hintShop(){
 
 /* ---------- ganar / perder ---------- */
 function starsFor(m){return m<=1?3:m<=3?2:1}
+/* Anuncio entre partidas: sale al TERMINAR la partida, antes de la pantalla de victoria.
+   Nunca al pulsar «Siguiente»: Google Play no permite anuncios entre pulsar un botón y que haga su efecto. */
+function endAd(next){
+  const nl=lvl();let went=false;const go=()=>{if(!went){went=true;next()}};
+  if(G.daily||G.friend||nl<5||nl%3!==0||get('noads',false)||!window.adBreak){go();return}
+  G.adShown=true;
+  try{window.adBreak({type:'next',name:'fin_partida',adBreakDone:go})}catch(e){go()}
+}
 function win(){
   G.over=true;$('scene').classList.add('won');if($('owlFeel'))$('owlFeel').hidden=true;{const h=$('hang');if(h){h.querySelectorAll('[data-p]').forEach(e=>{if(e.dataset.p!=='rope'&&e.dataset.p!=='face')e.classList.add('on')});h.classList.add('won')}}drawKb();const st=starsFor(G.miss);sfx('win');vib([1,1,1,1]);
   const l=lvl();let isNew=false;
@@ -197,7 +205,7 @@ function win(){
   if(G.daily){dailyRes='❤️'.repeat(G.lives-G.miss)+'🖤'.repeat(G.miss);put('daily',{d:today(),g:dailyRes,ok:1})}
   else if(!G.friend)put('level',l+1);
   checkMedals();celebrate();
-  setTimeout(()=>winSheet(st,isNew,dailyRes),1100);
+  setTimeout(()=>endAd(()=>winSheet(st,isNew,dailyRes)),1100);
 }
 function winSheet(st,isNew,dailyRes){
   const o=sheet(`<img class="owl" src="buho.png" alt=""><h2>${G.kind==='word'?t('win_w'):t('win_t')}</h2>
@@ -212,8 +220,7 @@ function winSheet(st,isNew,dailyRes){
   $('wNx').onclick=()=>{close(o);if(G.daily){home();return}
     const nl=lvl();
     if(nl===3&&!get('nqAsked',false)){askNotif(()=>newGame());return}
-    if(nl>=5&&nl%3===0&&!get('noads',false)&&window.adBreak){window.adBreak({type:'next',name:'nivel',adBreakDone:()=>newGame()});return}
-    if(window.NATIVE&&NATIVE.review&&(nl===8||(nl>=15&&nl%10===5))&&get('rateN',get('rated',false)?1:0)<3&&Date.now()-get('ratedAt',0)>6*864e5){put('rateN',get('rateN',get('rated',false)?1:0)+1);put('ratedAt',Date.now());put('rated',true);NATIVE.review()}
+    if(!G.adShown&&window.NATIVE&&NATIVE.review&&(nl===8||(nl>=15&&nl%10===5))&&get('rateN',get('rated',false)?1:0)<3&&Date.now()-get('ratedAt',0)>6*864e5){put('rateN',get('rateN',get('rated',false)?1:0)+1);put('ratedAt',Date.now());put('rated',true);NATIVE.review()}
     newGame()};
   EX.onWin(o,st);EX.renderPowers();
 }
@@ -265,7 +272,7 @@ function albumSheet(){
   $('aOk').onclick=()=>close(o);
 }
 const SOPA_N={"es": "Sopa de Letras de Refranes", "en": "Proverb Word Search", "pt": "Caça-Palavras de Ditados", "it": "Cerca Parole dei Proverbi", "fr": "Mots Mêlés des Proverbes", "de": "Sprichwort-Wortsuche", "nl": "Woordzoeker met Spreekwoorden", "pl": "Wykreślanka z Przysłowiami", "ru": "Поиск слов: пословицы", "ja": "ことわざ文字さがし", "ko": "속담 낱말 찾기", "zh": "谚语找字游戏"},CARTAS_N={"es": "Búho: Brisca, Tute, Chinchón", "en": "Owl Card Games: Briscola", "pt": "Cartas da Coruja: Bisca", "it": "Carte del Gufo: Briscola", "fr": "Cartes du Hibou : Briscola", "de": "Eulen-Karten: Briscola", "nl": "Kaarten van de Uil: Briscola", "pl": "Karty Sowy: Briscola", "ru": "Карты Совы: Брискола", "ja": "フクロウのカード：ブリスカ", "ko": "부엉이 카드: 브리스카", "zh": "猫头鹰纸牌：布里斯卡"};
-const TABLERO_N={es:'Juegos de Mesa del Búho',en:'Owl Board Games',pt:'Jogos de Tabuleiro da Coruja',it:'Giochi da Tavolo del Gufo',fr:'Jeux de Société du Hibou',de:'Eulen-Brettspiele',nl:'Bordspellen van de Uil',pl:'Gry planszowe Sowy',ru:'Настольные игры Совы',ja:'フクロウのボードゲーム',ko:'부엉이 보드게임',zh:'猫头鹰棋盘游戏'},PARCHIS_N={es:'Parchís, Oca y Dominó del Búho',en:'Owl Ludo, Goose & Dominoes',pt:'Ludo, Ganso e Dominó da Coruja',it:'Ludo, Oca e Domino del Gufo',fr:'Petits chevaux, Oie et Dominos',de:'Eulen-Würfelspiele & Domino',nl:'Mens-erger-je-niet, Ganzenbord & Domino',pl:'Chińczyk, Gęś i Domino Sowy',ru:'Лудо, Гусёк и Домино Совы',ja:'フクロウのすごろく＆ドミノ',ko:'부엉이 루도·거위·도미노',zh:'猫头鹰飞行棋·鹅棋·多米诺'};
+const TABLERO_N={es:'Juegos de Mesa del Búho',en:'Owl Board Games',pt:'Jogos de Tabuleiro da Coruja',it:'Giochi da Tavolo del Gufo',fr:'Jeux de Société du Hibou',de:'Eulen-Brettspiele',nl:'Bordspellen van de Uil',pl:'Gry planszowe Sowy',ru:'Настольные игры Совы',ja:'フクロウのボードゲーム',ko:'부엉이 보드게임',zh:'猫头鹰棋盘游戏'},PARCHIS_N={es:'Parchís, Oca y Dominó del Búho',en:'Owl Ludo, Goose & Dominoes',pt:'Ludo, Ganso e Dominó da Coruja',it:'Ludo, Oca e Domino del Gufo',fr:'Petits chevaux, Oie et Dominos',de:'Eulen-Würfelspiele & Domino',nl:'Ludo, Ganzenbord & Domino',pl:'Chińczyk, Gęś i Domino Sowy',ru:'Лудо, Гусёк и Домино Совы',ja:'フクロウのすごろく＆ドミノ',ko:'부엉이 루도·거위·도미노',zh:'猫头鹰飞行棋·鹅棋·多米诺'};
 function moreSheet(){
   const o=sheet(`<h2>${t('more')}</h2><p>${t('more_p')}</p>
    <div class="game"><img src="buho.png" alt=""><div><b>${t('mesa')}</b></div><button id="mG">${t('get')}</button></div>

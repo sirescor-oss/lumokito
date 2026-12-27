@@ -185,13 +185,21 @@ function hintShop(){
 /* ---------- ganar ---------- */
 function starsFor(p){return p>=90?3:p>=75?2:1}
 function celebrate(){const p=document.createElement('div');p.className='party';let h='<img src="buho.png" alt="">';const E=['🎉','✨','⭐','🃏','🎊','❤️'];for(let i=0;i<26;i++)h+=`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*.6).toFixed(2)}s;font-size:${18+Math.random()*18|0}px">${E[i%E.length]}</i>`;p.innerHTML=h;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}
+/* Anuncio entre partidas: sale al TERMINAR la partida, antes de la pantalla de victoria.
+   Nunca al pulsar «Siguiente»: Google Play no permite anuncios entre pulsar un botón y que haga su efecto. */
+function endAd(next){
+  const nl=lvl();let went=false;const go=()=>{if(!went){went=true;next()}};
+  if(G.daily||G.friend||nl<4||nl%2!==0||get('noads',false)||!window.adBreak){go();return}
+  G.adShown=true;
+  try{window.adBreak({type:'next',name:'fin_partida',adBreakDone:go})}catch(e){go()}
+}
 function win(){
   const st=G.stars||starsFor(G.myPts),MY=G.myPts,AI=G.aiPts,LINE=G.resLine||`${t('you')} ${MY} – ${AI} 🦉`,ICO=THEME_ICON[theme()];sfx('win');vib([1,1,1,1]);const l=lvl();
   const P=proverbs();const r=P[fresh('r',P.length)];const a=get('album-'+srcKey(),[]);const key=r[0]+'|'+r[1];let isNew=false;if(!a.includes(key)){a.push(key);put('album-'+srcKey(),a);isNew=true}
   put('stars',get('stars',0)+st+(G.daily?5:0));if(st===3)put('perfect',get('perfect',0)+1);
   let dailyRes='';if(G.daily){dailyRes=ICO+' '+G.myPts+'–'+G.aiPts+' '+'⭐'.repeat(st);put('daily',{d:today(),g:dailyRes,ok:1})}else setLvl(l+1);
   checkMedals();celebrate();
-  setTimeout(()=>{
+  setTimeout(()=>endAd(()=>{
     const o=sheet(`<img class="owl" src="buho.png" alt=""><h2>${t('win_t')}</h2><div class="starsr">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
      <div class="ans">${LINE}</div><p>${t('owl_gift')}</p><p class="ans" style="font-size:1em">«${esc(joinR(r))}»</p><p>${esc(r[2])}</p>
      ${isNew?'<p><b>'+t('new_album')+'</b></p>':''}
@@ -202,11 +210,10 @@ function win(){
     $('wNx').onclick=()=>{close(o);if(G.daily){home();return}
       const nl=lvl();
       if(nl===3&&!get('nqAsked',false)){askNotif(()=>newGame());return}
-      if(nl>=4&&nl%2===0&&!get('noads',false)&&window.adBreak){window.adBreak({type:'next',name:'nivel',adBreakDone:()=>newGame()});return}
-      if(window.NATIVE&&NATIVE.review&&(nl===6||(nl>=15&&nl%10===5))&&get('rateN',get('rated',false)?1:0)<3&&Date.now()-get('ratedAt',0)>6*864e5){put('rateN',get('rateN',get('rated',false)?1:0)+1);put('ratedAt',Date.now());put('rated',true);NATIVE.review()}
+      if(!G.adShown&&window.NATIVE&&NATIVE.review&&(nl===6||(nl>=15&&nl%10===5))&&get('rateN',get('rated',false)?1:0)<3&&Date.now()-get('ratedAt',0)>6*864e5){put('rateN',get('rateN',get('rated',false)?1:0)+1);put('ratedAt',Date.now());put('rated',true);NATIVE.review()}
       newGame()};
     EX.onWin(o,st);EX.renderPowers();
-  },1300);
+  }),1300);
 }
 function shareDaily(g){const msg=t('day_msg',{d:today().slice(5).split('-').reverse().join('/'),g,u:PLAY_URL});
   if(window.NATIVE&&NATIVE.share)NATIVE.share(msg);else window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
