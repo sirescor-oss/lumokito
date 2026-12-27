@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta name="robots" content="noindex"><script>/* versión web: datos separados por juego, modo e idioma desde la página */(function(){var P='w_parejas_',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(x){return g.call(this,P+x)};S.setItem=function(x,v){return s.call(this,P+x,v)};S.removeItem=function(x){return r.call(this,P+x)};var q=new URLSearchParams(location.search),m=q.get('g'),l=q.get('l');if(m&&/^[a-z]+$/.test(m)&&'')localStorage.setItem('game',JSON.stringify(m));if(l&&/^[a-z]{2}$/.test(l)){localStorage.getItem('lang')||localStorage.setItem('lang',l)}})();</script>
+<head><meta name="robots" content="noindex"><script>/* versión web: datos separados por juego, modo e idioma desde la página */(function(){var P='w_parejas_',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;window.__LS={get:function(x){try{return g.call(localStorage,x)}catch(e){return null}},set:function(x,v){try{s.call(localStorage,x,v)}catch(e){}}};S.getItem=function(x){return g.call(this,P+x)};S.setItem=function(x,v){return s.call(this,P+x,v)};S.removeItem=function(x){return r.call(this,P+x)};var q=new URLSearchParams(location.search),m=q.get('g'),l=q.get('l');if(m&&/^[a-z]+$/.test(m)&&'')localStorage.setItem('game',JSON.stringify(m));if(l&&/^[a-z]{2}$/.test(l)){localStorage.getItem('lang')||localStorage.setItem('lang',l)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3E2571">
@@ -975,7 +975,8 @@ a.linkbtn{text-decoration:underline}
       <div class="profbtns"><button class="again" id="bkApply" data-t="bk_apply"></button><button class="linkbtn" id="bkCancel" data-t="prof_cancel"></button></div>
     </div>
     <p class="sub" id="bkMsg" data-t="bk_note"></p>
-    <div class="profbtns"><a class="linkbtn" id="fbBtn" href="mailto:hola@lumokito.com?subject=Mesa%20de%20Parejas" data-t="fb_btn"></a></div>
+    <div class="profbtns"><a class="linkbtn" id="fbBtn" href="mailto:hola@lumokito.com?subject=Mesa%20de%20Parejas" data-t="fb_btn"></a><button class="linkbtn" id="albBtn" hidden></button><a class="linkbtn" href="https://lumokito.com/" target="_blank" rel="noopener">🌐 lumokito.com</a></div>
+    <p class="sub" style="user-select:all">✉️ hola@lumokito.com</p>
     <p class="sub" data-t="fb_note"></p>
     <h2 class="sect" data-t="s_more" id="moreH"></h2>
     <div class="gcards" id="moreGames">
@@ -998,7 +999,7 @@ a.linkbtn{text-decoration:underline}
     <h2 class="sect" data-t="s_priv"></h2>
     <div class="privlinks">
       <a class="linkbtn" href="https://play.google.com/store/apps/details?id=com.mesadeparejas.app" data-store="1" target="_blank" rel="noopener" data-t="rate_btn"></a>
-      <a class="linkbtn" href="https://sites.google.com/maviga2004.com/mesadeparejas-privacidad" target="_blank" rel="noopener" data-t="priv_policy"></a>
+      <a class="linkbtn" href="https://sirescor-oss.github.io/privacidad.html" target="_blank" rel="noopener" data-t="priv_policy"></a>
       <button class="linkbtn" id="privAds" data-t="priv_ads" hidden></button>
     </div>
     <section class="panel prem" id="prem">
@@ -4352,7 +4353,7 @@ function renderNoAds(){$('noadsBuy').hidden=NOADS;$('noadsRestore').hidden=NOADS
   $('pkBox').hidden=!i.pricePack;if(i.pricePack)$('pkBuy').textContent=t('pk_buy',{p:i.pricePack})}
 async function initNoAds(){
   premDaily();
-  if(!(window.NATIVE&&NATIVE.iap))return;
+  if(!(window.NATIVE&&NATIVE.iap)||window.NOIAP)return;
   let info=null;try{info=await NATIVE.iap.info()}catch(e){}
   if(!info)return;IAPI=info;
   (info.packs||[]).forEach(grantPack);
@@ -4503,7 +4504,7 @@ $('next').addEventListener('click',e=>{if(PASS){PASS=false;return}if(!READY)retu
 /* botón de quitar anuncios en la barra de arriba */
 const tr=document.querySelector('.topbar .topright');
 if(tr){const b=document.createElement('button');b.className='mxna';b.id='mxNa';b.textContent='AD';b.setAttribute('aria-label',x('noads'));tr.insertBefore(b,tr.firstChild);
-  const upd=()=>{b.hidden=NOADS||PREM};upd();setInterval(upd,4000);
+  const upd=()=>{b.hidden=NOADS||PREM||!!window.NOIAP};upd();setInterval(upd,4000);
   b.onclick=()=>{tab('ajustes');setTimeout(()=>{const nb=$('noadsBox');if(nb&&!nb.hidden)nb.scrollIntoView({behavior:'smooth',block:'center'})},150)}}
 })();
 </script>
@@ -4570,6 +4571,7 @@ window.MP_LOOKS=[
 (function(){const f=finish;let busy=false;finish=function(){if(busy)return;if(!adDue()){f();return}busy=true;setTimeout(()=>interstitial(()=>{busy=false;f()}),500)}})();</script>
 <script src="shop.js"></script><script src="lumo-recs.js" data-self="com.mesadeparejas.app"></script>
 <script src="owl-live.js"></script>
-<script src="../../demo.js" data-app="com.mesadeparejas.app" data-ios="6852024912" data-name="Parejas y Refranes"></script>
+<script>(function(){const b=document.getElementById('albBtn');if(b&&window.LREC&&LREC.album){b.hidden=false;b.textContent=LREC.albumLabel();b.onclick=()=>LREC.album()}})();</script>
+<script src="../../demo.js" data-app="parejas"></script>
 </body>
 </html>

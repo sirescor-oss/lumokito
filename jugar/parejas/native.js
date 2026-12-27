@@ -8,6 +8,9 @@
   function plug(name) { return P[name] || (Cap.registerPlugin ? Cap.registerPlugin(name) : null); }
   var NO_ADS = false;
   var IOS = !!(Cap.getPlatform && Cap.getPlatform() === 'ios');
+  /* Compras desactivadas en iPhone hasta que el «Acuerdo para apps de pago» de Apple esté activo: cambiar a true entonces */
+  var IAP_IOS = false;
+  if (IOS && !IAP_IOS) window.NOIAP = true;
 
   /* ------------------------------------------------------------
      ANUNCIOS (AdMob)

@@ -173,13 +173,13 @@ function useHint(){if(G.over||!myTurn())return;if(hints()<=0)return hintShop();
 function hintShop(){
   const o=sheet(`<h2>💡</h2><p>${t('no_hints')}</p>
    <button class="btn gold" id="hAd">${t('hint_ad')}</button>
-   <button class="btn" id="hPack" ${window.NATIVE?'':'disabled'}>${t('hint_pack',{p:PRICES.pack||'…'})}</button>
-   <button class="btn" id="hPrem" ${window.NATIVE?'':'disabled'}>${t('prem')} · ${PRICES.prem||'…'}</button>
+   ${window.NOIAP?'':`<button class="btn" id="hPack" ${window.NATIVE?'':'disabled'}>${t('hint_pack',{p:PRICES.pack||'…'})}</button>
+   <button class="btn" id="hPrem" ${window.NATIVE?'':'disabled'}>${t('prem')} · ${PRICES.prem||'…'}</button>`}
    <button class="btn alt" id="hNo">${t('close')}</button>`);
   $('hNo').onclick=()=>close(o);
   $('hAd').onclick=()=>{close(o);if(!window.adBreak){toast('🎬 —');return}
     window.adBreak({type:'reward',name:'pista',adViewed:()=>{put('hints',hints()+1);hintLabel();useHint()},adBreakDone:()=>{}})};
-  $('hPack').onclick=async()=>{close(o);buyPack()};$('hPrem').onclick=async()=>{close(o);buy('buho_premium')};
+  if($('hPack')){$('hPack').onclick=async()=>{close(o);buyPack()};$('hPrem').onclick=async()=>{close(o);buy('buho_premium')}};
 }
 
 /* ---------- ganar ---------- */
@@ -275,13 +275,16 @@ function settingsSheet(){
    <label class="tog">${t('s_sound')}<input type="checkbox" id="sSnd" ${get('snd',true)?'checked':''}></label>
    <label class="tog">${t('s_vibe')}<input type="checkbox" id="sVib" ${get('vib',true)?'checked':''}></label>
    ${window.NATIVE?`<label class="tog">${t('s_notif')}<input type="checkbox" id="sNot" ${get('notif',false)?'checked':''}></label>`:''}
-   <h3>${t('s_shop')}</h3>
+   ${window.NOIAP?'':`<h3>${t('s_shop')}</h3>
    <div class="shopi"><b>${t('prem')}</b><p>${t('prem_sub')}</p>${get('prem',false)?'<p>'+t('bought')+'</p>':`<button class="btn gold" data-buy="buho_premium">${t('prem')} · ${PRICES.prem||'…'}</button>`}</div>
    <div class="shopi"><b>${t('noads')}</b><p>${t('noads_sub')}</p>${get('noads',false)?'<p>'+t('bought')+'</p>':`<button class="btn" data-buy="quitar_anuncios">${t('noads')} · ${PRICES.noads||'…'}</button>`}</div>
    <div class="shopi"><b>${t('pack')}</b><p>${t('pack_sub')}</p><button class="btn" data-buy="pack">${t('hint_pack',{p:PRICES.pack||'…'})}</button></div>
-   <button class="btn alt" id="sRes">${t('restore')}</button>
+   <button class="btn alt" id="sRes">${t('restore')}</button>`}
    <h3>&nbsp;</h3>
    <button class="btn alt" id="sMore">${t('more')}</button>
+   ${window.LREC&&LREC.album?`<button class="btn alt" id="sAlb">${LREC.albumLabel()}</button>`:''}
+   <button class="btn alt" id="sWeb">🌐 lumokito.com</button>
+   <p style="text-align:center;margin:.2em 0 .6em;font-size:.9em;user-select:all">✉️ hola@lumokito.com</p>
    ${window.NATIVE&&NATIVE.review?`<button class="btn alt" id="sRate">${t('s_rate')}</button>`:''}
    <button class="btn alt" id="sPriv">${t('s_priv')}</button>
    <button class="btn alt" id="sPA" hidden>${t('s_privads')}</button>
@@ -293,8 +296,8 @@ function settingsSheet(){
   $('sSnd').onchange=e=>put('snd',e.target.checked);$('sVib').onchange=e=>put('vib',e.target.checked);
   if($('sNot'))$('sNot').onchange=e=>setNotif(e.target.checked,true);
   o.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{$('sMsg').textContent='…';const ok=b.dataset.buy==='pack'?await buyPack():await buy(b.dataset.buy);$('sMsg').textContent=ok?t('bought'):t('buy_fail');if(ok){close(o);settingsSheet()}});
-  $('sRes').onclick=async()=>{$('sMsg').textContent='…';let ok=false;try{ok=window.NATIVE&&await NATIVE.iap.restore()}catch(e){}if(ok){await syncShop();close(o);settingsSheet()}else $('sMsg').textContent=t('buy_fail')};
-  $('sMore').onclick=()=>{close(o);moreSheet()};if($('sRate'))$('sRate').onclick=()=>NATIVE.review();
+  if($('sRes'))$('sRes').onclick=async()=>{$('sMsg').textContent='…';let ok=false;try{ok=window.NATIVE&&await NATIVE.iap.restore()}catch(e){}if(ok){await syncShop();close(o);settingsSheet()}else $('sMsg').textContent=t('buy_fail')};
+  $('sMore').onclick=()=>{close(o);moreSheet()};if($('sAlb'))$('sAlb').onclick=()=>{close(o);LREC.album()};$('sWeb').onclick=()=>window.open('https://lumokito.com/','_blank');if($('sRate'))$('sRate').onclick=()=>NATIVE.review();
   $('sPriv').onclick=()=>window.open(PRIV_URL,'_blank');
   if(window.NATIVE&&NATIVE.privacyRequired)NATIVE.privacyRequired().then(r=>{if(r&&$('sPA')){$('sPA').hidden=false;$('sPA').onclick=()=>NATIVE.privacyOptions()}});
   $('sOk').onclick=()=>{close(o);if(!$('vHome').hidden)home()};

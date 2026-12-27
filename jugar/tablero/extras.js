@@ -109,7 +109,7 @@ function noAdsChip(){
       o.querySelector('#exBC').onclick=()=>close(o);
       o.querySelector('#exBN').onclick=async()=>{close(o);if(await buy('quitar_anuncios'))toast('✅ '+x('noads'));noAdsChip()};
       o.querySelector('#exBP').onclick=async()=>{close(o);if(await buy('buho_premium'))toast('✨ '+t('prem'));noAdsChip()}}}
-  b.hidden=!want;
+  b.hidden=!want||!!window.NOIAP;
 }
 function looksSheet(){
   css();const u=get('looks',[0]),cur=get('look',0);

@@ -83,6 +83,8 @@ function card(a){
 /* Inserta la recomendación antes de «before» (el botón Siguiente de la pantalla de victoria). force: siempre */
 function slot(before,force){if(!before||!before.parentNode)return false;
  const w=(LS('wins')||0)+1;SS('wins',w);const since=w-(LS('shownAt')||0);
+ {const ds=LS('albDays')||[],k=today();if(!ds.includes(k)){ds.push(k);SS('albDays',ds.slice(-30))}}
+ if(!force&&albSlot(before))return true;
  if(!force&&(w<FIRST||(LS('shownAt')&&since<EVERY)))return false;
  const a=pick();if(!a)return false;css();
  const d=document.createElement('div');d.className='lrec';d.innerHTML=card(a);before.parentNode.insertBefore(d,before);
@@ -102,7 +104,65 @@ function fest(){const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).
 function festive(before,got){const f=fest();if(!f||!got||!before||!before.parentNode)return 0;css();
  addStars(got);const d=document.createElement('div');d.className='lfest';d.textContent=f.i+' '+(FX[lang()]||FX.en).replace('{e}',nm(f.n)).replace('{n}',got);
  before.parentNode.insertBefore(d,before);return got}
+
+/* ===== Álbum de Lumo: cartas que se ganan JUGANDO en este juego (no por instalar nada) =====
+   6 cartas por hitos de partidas ganadas y días jugados; cada carta da estrellas y el álbum completo da un extra. */
+const ALB=[{k:'w1',i:'🎉',w:1},{k:'w5',i:'⭐',w:5},{k:'d3',i:'📅',d:3},{k:'w15',i:'🏆',w:15},{k:'d7',i:'🔥',d:7},{k:'w40',i:'👑',w:40}];
+const ALB_F=['none','hue-rotate(40deg) saturate(1.3)','hue-rotate(140deg)','hue-rotate(250deg)','hue-rotate(330deg) saturate(1.3)','hue-rotate(200deg) saturate(1.4)'];
+const CARD_STARS=10,FULL_STARS=50;
+const AT={
+ es:{h:'Álbum de Lumo',nw:'¡Carta nueva del álbum!',pr:'{n} de 6 cartas',full:'¡Álbum completo! +{s} ⭐',open:'Ver álbum',cl:'Cerrar',rw:'Gana {n} partidas',rd:'Juega {n} días distintos',p:'Gana cartas jugando. Cada carta da +{s} ⭐ y el álbum completo, +{f} ⭐.',c:['Primera victoria','Buen comienzo','Tres días de juego','Gran jugador','Una semana con Lumo','Maestro del búho']},
+ en:{h:'Lumo’s album',nw:'New album card!',pr:'{n} of 6 cards',full:'Album complete! +{s} ⭐',open:'See album',cl:'Close',rw:'Win {n} games',rd:'Play on {n} different days',p:'Earn cards by playing. Each card gives +{s} ⭐ and the full album +{f} ⭐.',c:['First win','Good start','Three days of play','Great player','A week with Lumo','Owl master']},
+ pt:{h:'Álbum do Lumo',nw:'Carta nova no álbum!',pr:'{n} de 6 cartas',full:'Álbum completo! +{s} ⭐',open:'Ver álbum',cl:'Fechar',rw:'Ganhe {n} partidas',rd:'Jogue em {n} dias diferentes',p:'Ganhe cartas jogando. Cada carta dá +{s} ⭐ e o álbum completo, +{f} ⭐.',c:['Primeira vitória','Bom começo','Três dias de jogo','Grande jogador','Uma semana com o Lumo','Mestre coruja']},
+ it:{h:'Album di Lumo',nw:'Nuova carta nell’album!',pr:'{n} di 6 carte',full:'Album completo! +{s} ⭐',open:'Vedi album',cl:'Chiudi',rw:'Vinci {n} partite',rd:'Gioca in {n} giorni diversi',p:'Ottieni carte giocando. Ogni carta dà +{s} ⭐ e l’album completo +{f} ⭐.',c:['Prima vittoria','Buon inizio','Tre giorni di gioco','Gran giocatore','Una settimana con Lumo','Maestro gufo']},
+ fr:{h:'Album de Lumo',nw:'Nouvelle carte d’album !',pr:'{n} sur 6 cartes',full:'Album complet ! +{s} ⭐',open:'Voir l’album',cl:'Fermer',rw:'Gagne {n} parties',rd:'Joue {n} jours différents',p:'Gagne des cartes en jouant. Chaque carte donne +{s} ⭐ et l’album complet +{f} ⭐.',c:['Première victoire','Bon début','Trois jours de jeu','Grand joueur','Une semaine avec Lumo','Maître hibou']},
+ de:{h:'Lumos Album',nw:'Neue Albumkarte!',pr:'{n} von 6 Karten',full:'Album komplett! +{s} ⭐',open:'Album ansehen',cl:'Schließen',rw:'Gewinne {n} Partien',rd:'Spiele an {n} verschiedenen Tagen',p:'Sammle Karten beim Spielen. Jede Karte gibt +{s} ⭐, das volle Album +{f} ⭐.',c:['Erster Sieg','Guter Start','Drei Spieltage','Großer Spieler','Eine Woche mit Lumo','Eulenmeister']},
+ nl:{h:'Album van Lumo',nw:'Nieuwe albumkaart!',pr:'{n} van 6 kaarten',full:'Album compleet! +{s} ⭐',open:'Album bekijken',cl:'Sluiten',rw:'Win {n} spellen',rd:'Speel op {n} verschillende dagen',p:'Verdien kaarten door te spelen. Elke kaart geeft +{s} ⭐ en het volle album +{f} ⭐.',c:['Eerste overwinning','Goed begin','Drie speeldagen','Grote speler','Een week met Lumo','Uilenmeester']},
+ pl:{h:'Album Lumo',nw:'Nowa karta w albumie!',pr:'{n} z 6 kart',full:'Album gotowy! +{s} ⭐',open:'Zobacz album',cl:'Zamknij',rw:'Wygraj {n} gier',rd:'Graj przez {n} różnych dni',p:'Zdobywaj karty, grając. Każda karta daje +{s} ⭐, a pełny album +{f} ⭐.',c:['Pierwsza wygrana','Dobry początek','Trzy dni gry','Świetny gracz','Tydzień z Lumo','Mistrz sowy']},
+ ru:{h:'Альбом Лумо',nw:'Новая карточка в альбоме!',pr:'{n} из 6 карточек',full:'Альбом собран! +{s} ⭐',open:'Открыть альбом',cl:'Закрыть',rw:'Выиграйте {n} партий',rd:'Играйте {n} разных дней',p:'Получайте карточки за игру. Каждая даёт +{s} ⭐, весь альбом — +{f} ⭐.',c:['Первая победа','Хорошее начало','Три дня игры','Сильный игрок','Неделя с Лумо','Мастер совы']},
+ ja:{h:'ルーモのアルバム',nw:'アルバムに新しいカード！',pr:'6枚中{n}枚',full:'アルバム完成！ +{s} ⭐',open:'アルバムを見る',cl:'閉じる',rw:'{n}回勝つ',rd:'{n}日遊ぶ',p:'遊ぶとカードがもらえます。1枚ごとに+{s} ⭐、全部そろうと+{f} ⭐。',c:['はじめての勝利','いいスタート','3日間プレイ','すごいプレイヤー','ルーモと1週間','フクロウの達人']},
+ ko:{h:'루모의 앨범',nw:'앨범에 새 카드!',pr:'6장 중 {n}장',full:'앨범 완성! +{s} ⭐',open:'앨범 보기',cl:'닫기',rw:'{n}번 이기기',rd:'{n}일 동안 플레이',p:'게임을 하며 카드를 모으세요. 카드마다 +{s} ⭐, 앨범을 다 모으면 +{f} ⭐.',c:['첫 승리','좋은 출발','3일 플레이','멋진 플레이어','루모와 일주일','부엉이 달인']},
+ zh:{h:'Lumo的相册',nw:'相册新卡片！',pr:'6张中的{n}张',full:'相册集齐！+{s} ⭐',open:'查看相册',cl:'关闭',rw:'赢{n}局',rd:'在{n}个不同的日子玩',p:'玩游戏就能获得卡片。每张卡片+{s} ⭐，集齐相册+{f} ⭐。',c:['首次胜利','好的开始','玩了三天','游戏高手','和Lumo的一周','猫头鹰大师']}};
+const ax=(k,v)=>{let s=(AT[lang()]||AT.en)[k];if(v)for(const q in v)s=String(s).split('{'+q+'}').join(v[q]);return s};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const albGot=()=>LS('alb')||[];
+const albDays=()=>(LS('albDays')||[]).length;
+function albCheck(){/* devuelve las cartas nuevas */
+ const w=LS('wins')||0,dd=albDays(),g=albGot(),nw=[];
+ ALB.forEach(c=>{if(!g.includes(c.k)&&((c.w&&w>=c.w)||(c.d&&dd>=c.d))){g.push(c.k);nw.push(c)}});
+ if(nw.length){SS('alb',g);addStars(CARD_STARS*nw.length);if(g.length===ALB.length&&!LS('albFull')){SS('albFull',1);addStars(FULL_STARS)}}
+ return nw}
+function acss(){if(document.getElementById('lalbCss'))return;const s=document.createElement('style');s.id='lalbCss';s.textContent=`
+.lalb{display:grid;grid-template-columns:auto 1fr;gap:.35em .75em;align-items:center;text-align:left;margin:.7em 0;padding:.75em .85em;border-radius:18px;background:rgba(245,192,74,.16);border:1.5px solid rgba(200,144,42,.55);color:inherit;animation:lrIn .5s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer}
+.lalb .lc{position:relative;width:3.2em;height:4.2em;border-radius:.6em;background:linear-gradient(160deg,#FFE58A,#F5A623);box-shadow:0 3px 0 #C8902A;display:grid;place-items:center;animation:lrFlip .8s .1s both}
+.lalb .lc img{width:2.6em;height:2.6em;object-fit:contain}.lalb .lc i{position:absolute;right:-.35em;bottom:-.3em;font-style:normal;font-size:1.25em}
+.lalb small{display:block;font-size:.72em;font-weight:900;letter-spacing:.04em;opacity:.75}.lalb b{display:block;line-height:1.2}.lalb .lp{display:block;font-size:.85em;opacity:.85}
+.lalbov{position:fixed;inset:0;z-index:9999;background:rgba(10,12,20,.6);display:grid;place-items:center;padding:16px}
+.lalbbx{background:var(--card,#fff);color:var(--ink,#1F2430);border-radius:22px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:18px 16px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.lalbbx h2{margin:.1em 0 .2em}.lalbbx p{margin:.3em 0 .8em;opacity:.85;font-size:.92em}
+.lalbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.lalbg div{border-radius:14px;padding:10px 4px 8px;background:linear-gradient(160deg,#FFE58A,#F5A623);color:#4A2A00;box-shadow:0 3px 0 #C8902A;font-size:.8em;font-weight:800;line-height:1.2}
+.lalbg div img{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 4px}.lalbg div em{font-style:normal;display:block;font-size:1.3em}
+.lalbg div.lk{background:rgba(127,127,127,.18);color:inherit;box-shadow:none;font-weight:600;opacity:.85}.lalbg div.lk img{filter:grayscale(1) brightness(.55)!important;opacity:.6}
+.lalbbx button{border:0;border-radius:999px;padding:.7em 1.4em;font:inherit;font-weight:900;color:#fff;background:linear-gradient(180deg,#8A5CF0,#6236C9);box-shadow:0 3px 0 #43218F;cursor:pointer;min-height:44px}
+@keyframes lrFlip{from{transform:rotateY(90deg)}}
+@media (prefers-reduced-motion:reduce){.lalb,.lalb .lc{animation:none}}`;document.head.appendChild(s)}
+function albumOpen(){css();acss();const g=albGot(),T=AT[lang()]||AT.en;
+ const ov=document.createElement('div');ov.className='lalbov';
+ ov.innerHTML=`<div class="lalbbx" role="dialog" aria-label="${ax('h')}"><h2>🃏 ${ax('h')}</h2><p>${ax('p',{s:CARD_STARS,f:FULL_STARS})}</p><b>${ax('pr',{n:g.length})}</b>
+ <div class="lalbg">${ALB.map((c,i)=>{const ok=g.includes(c.k);return `<div class="${ok?'':'lk'}"><img src="buho.png" alt="" style="filter:${ALB_F[i]}"><em>${ok?c.i:'🔒'}</em>${ok?T.c[i]:(c.w?ax('rw',{n:c.w}):ax('rd',{n:c.d}))}</div>`}).join('')}</div>
+ <button>${ax('cl')}</button></div>`;
+ ov.onclick=e=>{if(e.target===ov||e.target.tagName==='BUTTON')ov.remove()};document.body.appendChild(ov)}
+function albSlot(before){const nw=albCheck();if(!nw.length||!before||!before.parentNode)return false;css();acss();
+ const c=nw[nw.length-1],i=ALB.indexOf(c),g=albGot(),full=g.length===ALB.length;
+ const d=document.createElement('div');d.className='lalb';d.setAttribute('role','button');
+ d.innerHTML=`<span class="lc"><img src="buho.png" alt="" style="filter:${ALB_F[i]}"><i>${c.i}</i></span><span><small>🃏 ${ax('nw')}</small><b>${(AT[lang()]||AT.en).c[i]}</b><span class="lp">${full?ax('full',{s:FULL_STARS+CARD_STARS*nw.length}):ax('pr',{n:g.length})+' · +'+CARD_STARS*nw.length+' ⭐'} · ${ax('open')} ›</span></span>`;
+ d.onclick=albumOpen;before.parentNode.insertBefore(d,before);return true}
+/* En iPhone, los enlaces a Google Play de otros juegos se cambian por su página del App Store (o por lumokito.com) */
+function storeFix(u){try{const m=String(u).match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/);if(!m||plat()!=='ios')return u;const a=APPS.find(z=>z.id===m[1]);return a?'https://apps.apple.com/app/id'+a.ios:'https://lumokito.com/'}catch(e){return u}}
+if(plat()==='ios'){const wo=window.open;window.open=function(u,...r){return wo.call(window,storeFix(u),...r)};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="play.google.com/store/apps"]');if(a)a.href=storeFix(a.href)},true)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(scan,600)});
 window.addEventListener('load',()=>{SS('pend',null);scan()});
-window.LREC={slot,festive,fest,FEST,scan,APPS,x,_pick:pick};
+window.LREC={slot,festive,fest,FEST,scan,APPS,x,_pick:pick,album:albumOpen,albumLabel:()=>'🃏 '+ax('h'),storeFix};
 })();
