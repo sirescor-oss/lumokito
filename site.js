@@ -19,3 +19,6 @@ var L=window.LK;if(L){var D=L.daily[((L.day%L.daily.length)+L.daily.length)%L.da
 /* instalable */
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 })();
+/* animaciones al aparecer y barra inferior que se esconde al bajar */
+(function(){var r=document.querySelectorAll('.reveal');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});r.forEach(function(x){io.observe(x)})}else r.forEach(function(x){x.classList.add('in')});
+var sb=document.querySelector('.sbar'),ly=0;if(sb)addEventListener('scroll',function(){var y=scrollY;sb.classList.toggle('hide',y>ly&&y>300&&(innerHeight+y)<document.body.scrollHeight-200);ly=y},{passive:true})})();
