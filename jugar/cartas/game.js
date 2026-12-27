@@ -253,6 +253,7 @@ function albumSheet(){
    ${a.length?'<ul class="alb">'+li+'</ul>':'<p>'+t('album_empty')+'</p>'}<button class="btn" id="aOk">${t('close')}</button>`);
   $('aOk').onclick=()=>close(o);
 }
+const NUMEROS_N={es:'Números del Búho',en:'Owl Numbers',pt:'Números da Coruja',it:'Numeri del Gufo',fr:'Les Nombres du Hibou',de:'Eulen-Zahlen',nl:'Uilengetallen',pl:'Liczby Sowy',ru:'Числа Совы',ja:'フクロウの数あそび',ko:'부엉이 숫자놀이',zh:'猫头鹰数字游戏'};
 const TABLERO_N={es:'Juegos de Mesa del Búho',en:'Owl Board Games',pt:'Jogos de Tabuleiro da Coruja',it:'Giochi da Tavolo del Gufo',fr:'Jeux de Société du Hibou',de:'Eulen-Brettspiele',nl:'Bordspellen van de Uil',pl:'Gry planszowe Sowy',ru:'Настольные игры Совы',ja:'フクロウのボードゲーム',ko:'부엉이 보드게임',zh:'猫头鹰棋盘游戏'},PARCHIS_N={es:'Parchís, Oca y Dominó del Búho',en:'Owl Ludo, Goose & Dominoes',pt:'Ludo, Ganso e Dominó da Coruja',it:'Ludo, Oca e Domino del Gufo',fr:'Petits chevaux, Oie et Dominos',de:'Eulen-Würfelspiele & Domino',nl:'Ludo, Ganzenbord & Domino',pl:'Chińczyk, Gęś i Domino Sowy',ru:'Лудо, Гусёк и Домино Совы',ja:'フクロウのすごろく＆ドミノ',ko:'부엉이 루도·거위·도미노',zh:'猫头鹰飞行棋·鹅棋·多米诺'};
 function moreSheet(){
   const o=sheet(`<h2>${t('more')}</h2><p>${t('more_p')}</p>
@@ -261,8 +262,9 @@ function moreSheet(){
    <div class="game"><img src="buho.png" alt="" style="filter:hue-rotate(250deg)"><div><b>${t('sopa')}</b></div><button id="mS">${t('get')}</button></div>
    <div class="game"><img src="buho.png" alt="" style="filter:hue-rotate(200deg)"><div><b>${esc(TABLERO_N[LANG]||TABLERO_N.en)}</b></div><button id="mTb">${t('get')}</button></div>
    <div class="game"><img src="buho.png" alt="" style="filter:hue-rotate(40deg) saturate(1.4)"><div><b>${esc(PARCHIS_N[LANG]||PARCHIS_N.en)}</b></div><button id="mPa">${t('get')}</button></div>
+   <div class="game"><img src="buho.png" alt="" style="filter:hue-rotate(155deg)"><div><b>${esc(NUMEROS_N[LANG]||NUMEROS_N.en)}</b></div><button id="mNu">${t('get')}</button></div>
    <button class="btn alt" id="mOk">${t('close')}</button>`);
-  $('mG').onclick=()=>window.open(MESA_URL,'_blank');$('mA').onclick=()=>window.open(AHORCADO_URL,'_blank');$('mS').onclick=()=>window.open(SOPA_URL,'_blank');$('mTb').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.mesadeparejas.tablero','_blank');$('mPa').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.mesadeparejas.parchis','_blank');$('mOk').onclick=()=>close(o);
+  $('mG').onclick=()=>window.open(MESA_URL,'_blank');$('mA').onclick=()=>window.open(AHORCADO_URL,'_blank');$('mS').onclick=()=>window.open(SOPA_URL,'_blank');$('mTb').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.mesadeparejas.tablero','_blank');$('mPa').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.mesadeparejas.parchis','_blank');$('mNu').onclick=()=>window.open('https://play.google.com/store/apps/details?id=com.mesadeparejas.numeros','_blank');$('mOk').onclick=()=>close(o);
 }
 function themeSheet(cb){const cur=theme();
   const o=sheet(`<h2>${t('pick_theme')}</h2><div class="themes">${THEME_KEYS.map(k=>`<button data-k="${k}" class="${k===cur?'on':''}"><i>${THEME_ICON[k]}</i>${esc(themeName(k))}<small style="display:block;font-weight:400">${esc(window.MODES&&MODES.sub?MODES.sub(k):'')}</small></button>`).join('')}</div><button class="btn alt" id="thNo">${t('close')}</button>`);
