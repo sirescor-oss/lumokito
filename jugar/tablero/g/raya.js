@@ -91,7 +91,7 @@ const s=document.createElement('style');s.textContent=`
 .t3 .bcell.can3:hover{filter:brightness(1.05)}
 .xo{font-weight:900;font-size:72cqmin;line-height:1;animation:xoIn .35s cubic-bezier(.3,1.6,.5,1);text-shadow:0 4px 0 rgba(0,0,0,.25)}
 .xo.x{color:#E5484D}.xo.o{color:#3D7DE0;font-size:58cqmin;-webkit-text-stroke:.5cqmin #3D7DE0}@keyframes xoIn{from{transform:scale(.2) rotate(-60deg)}}
-.c4wrap{width:min(100%,calc((max(250px,var(--room)) - 26px) * 7 / 6),560px);display:flex;flex-direction:column;gap:4px}
+.c4wrap{width:min(100%,calc((max(250px,var(--room)) - 26px) * 7 / 6),880px);display:flex;flex-direction:column;gap:4px}
 .c4top{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .c4col{border:0;background:none;color:rgba(255,255,255,.45);font-size:18px;padding:2px 0;border-radius:8px;position:relative}.c4col.can{color:#FFE58A}
 .c4col.hinted::after{content:"👆";position:absolute;left:50%;top:-6px;transform:translateX(-50%) rotate(180deg);font-size:22px;animation:ready 1s infinite}

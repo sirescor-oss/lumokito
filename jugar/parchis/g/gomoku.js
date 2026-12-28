@@ -45,7 +45,7 @@ const GO={
 };
 MODES.gomoku=GO;
 const s=document.createElement('style');s.textContent=`
-.gob{width:min(100%,max(250px,var(--room)),600px);aspect-ratio:1;padding:3.2%;box-sizing:border-box;border-radius:12px;background:linear-gradient(135deg,#E9C27C,#D2A15A);box-shadow:inset 0 0 0 3px #A8783A,0 8px 0 #8C6028,0 14px 22px rgba(0,0,0,.35)}
+.gob{width:min(100%,max(250px,var(--room)),880px);aspect-ratio:1;padding:3.2%;box-sizing:border-box;border-radius:12px;background:linear-gradient(135deg,#E9C27C,#D2A15A);box-shadow:inset 0 0 0 3px #A8783A,0 8px 0 #8C6028,0 14px 22px rgba(0,0,0,.35)}
 .gob{position:relative}.golines{position:absolute;inset:3.2%;width:93.6%;height:93.6%}.golines path{stroke:#7A5426;stroke-width:.05}.golines circle{fill:#7A5426}
 .gogrid{position:relative;width:100%;height:100%;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr))}
 .gx{border:0;background:none;padding:0;position:relative;display:flex;align-items:center;justify-content:center;z-index:1}

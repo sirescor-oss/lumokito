@@ -115,7 +115,7 @@ const PAR={
 MODES.parchis=PAR;
 const s=document.createElement('style');s.textContent=`
 [data-mode="parchis"] .rival{min-height:0}[data-mode="parchis"] .table{padding:8px}
-.pboard{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));grid-template-rows:repeat(19,minmax(0,1fr));width:min(100%,calc(max(250px,var(--room)) - 60px),620px);aspect-ratio:1;background:#FFFDF6;border-radius:14px;padding:4px;box-sizing:border-box;box-shadow:inset 0 0 0 3px #D9CFB8,0 8px 0 #B9AE95,0 14px 24px rgba(0,0,0,.35);gap:1px}
+.pboard{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));grid-template-rows:repeat(19,minmax(0,1fr));width:min(100%,calc(max(250px,var(--room)) - 60px),880px);aspect-ratio:1;background:#FFFDF6;border-radius:14px;padding:4px;box-sizing:border-box;box-shadow:inset 0 0 0 3px #D9CFB8,0 8px 0 #B9AE95,0 14px 24px rgba(0,0,0,.35);gap:1px}
 .pc2{background:#FFF;border:1px solid #DCD3C0;border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0}
 .pc2.safe{background:#EDE6D6}.pc2.safe::before{content:"⭐";position:absolute;font-size:min(2.2vw,11px);opacity:.55}
 .pc2.exit{background:color-mix(in srgb,var(--pc) 45%,#fff)}.pc2.lane{background:color-mix(in srgb,var(--pc) 70%,#fff);border-color:color-mix(in srgb,var(--pc) 70%,#000)}

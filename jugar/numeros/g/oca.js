@@ -82,7 +82,7 @@ const OCA={
 };
 MODES.oca=OCA;
 const s=document.createElement('style');s.textContent=`
-.oboard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:3px;width:min(100%,calc(max(250px,var(--room)) - 80px),600px);aspect-ratio:1;padding:6px;box-sizing:border-box;border-radius:16px;background:linear-gradient(160deg,#7FC86A,#4F9E45);box-shadow:inset 0 0 0 4px #3B7D33,0 8px 0 #2F6629,0 14px 24px rgba(0,0,0,.35)}
+.oboard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:3px;width:min(100%,calc(max(250px,var(--room)) - 80px),880px);aspect-ratio:1;padding:6px;box-sizing:border-box;border-radius:16px;background:linear-gradient(160deg,#7FC86A,#4F9E45);box-shadow:inset 0 0 0 4px #3B7D33,0 8px 0 #2F6629,0 14px 24px rgba(0,0,0,.35)}
 .oc{position:relative;border-radius:8px;background:linear-gradient(160deg,#FFF8E6,#F3E2BC);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:visible}
 .oc small{position:absolute;top:2px;left:4px;font-size:min(2.6vw,12px);font-weight:800;color:#8A6A3A}
 .oc i{font-size:min(5.6vw,28px);font-style:normal;opacity:.95}

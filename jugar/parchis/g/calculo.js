@@ -71,7 +71,7 @@ const s=document.createElement('style');s.textContent=`
 #vPlay[data-mode="calculo"] .score{background:linear-gradient(180deg,#3E7A5E,#2A5A43);box-shadow:0 3px 0 #1C3D2D;color:#fff}
 body:has(#vPlay[data-mode="calculo"]:not([hidden])){background:#E4EFE6}
 @media (prefers-color-scheme:dark){body:has(#vPlay[data-mode="calculo"]:not([hidden])){background:#142019}}
-.cl{width:min(100%,520px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.cl{width:min(100%,880px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
 .clrace{padding:6px 6px 2px}
 .cltrack{position:relative;height:46px;border-radius:23px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
 .clowl{position:absolute;top:-4px;left:calc(var(--f) * (100% - 54px));width:54px;height:54px;transition:left .1s linear}

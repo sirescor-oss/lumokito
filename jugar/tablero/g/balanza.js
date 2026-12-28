@@ -48,7 +48,7 @@ const s=document.createElement('style');s.textContent=`
 #vPlay[data-mode="balanza"] .score{background:linear-gradient(180deg,#8C5A2B,#6A421C);box-shadow:0 3px 0 #3E250E;color:#fff}
 body:has(#vPlay[data-mode="balanza"]:not([hidden])){background:#F4EDE2}
 @media (prefers-color-scheme:dark){body:has(#vPlay[data-mode="balanza"]:not([hidden])){background:#1F1810}}
-.bzw0{width:min(100%,560px);margin:0 auto}
+.bzw0{width:min(100%,880px);margin:0 auto}
 #vPlay[data-mode="balanza"] .ndots i{background:rgba(90,55,20,.18);box-shadow:inset 0 0 0 2px rgba(90,55,20,.3)}
 #vPlay[data-mode="balanza"] .ndots i.y{background:#3FBF74}#vPlay[data-mode="balanza"] .ndots i.o{background:#E5574A}#vPlay[data-mode="balanza"] .ndots i.c{background:#fff}
 .bzs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:4px 0}

@@ -63,7 +63,7 @@ const s=document.createElement('style');s.textContent=`
 body:has(#vPlay[data-mode="sudoku"]:not([hidden])){background:#E6ECF3}
 @media (prefers-color-scheme:dark){body:has(#vPlay[data-mode="sudoku"]:not([hidden])){background:#141B25}}
 .sdx{width:100%;display:flex;flex-direction:column;align-items:center}
-.sdg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));width:min(100%,max(230px,calc(var(--room) - 110px)),640px);aspect-ratio:1;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #2F4A6B,0 8px 16px rgba(0,0,0,.25);background:#2F4A6B;gap:1px}
+.sdg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));width:min(100%,max(230px,calc(var(--room) - 110px)),880px);aspect-ratio:1;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #2F4A6B,0 8px 16px rgba(0,0,0,.25);background:#2F4A6B;gap:1px}
 .sdc{border:0;padding:0;container-type:size;overflow:hidden;background:#FFFEFA;color:#2E6BD6;font-family:var(--head);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;transition:background .15s}
 .sdc span{font-size:62cqmin;line-height:1}
 .sdc.giv{color:#1F2A3A;font-weight:900;background:#F2F0E8}
@@ -73,7 +73,7 @@ body:has(#vPlay[data-mode="sudoku"]:not([hidden])){background:#E6ECF3}
 .sdc.bad{color:#E5383D;background:#FFE3E0}
 .sdc.pop{animation:nbump .35s}.sdc.line{background:#C9F2D8 !important}
 .sdc.hinted{background:#FFF0B8;animation:ready 1s infinite}
-.sdpad{display:grid;grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));gap:6px;width:min(100%,640px);margin:10px auto 0}
+.sdpad{display:grid;grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));gap:6px;width:min(100%,880px);margin:10px auto 0}
 .sdk{border:0;border-radius:12px;padding:10px 0;font-family:var(--head);font-weight:900;font-size:calc(min(6vw,26px)*var(--z,1));min-width:0;background:linear-gradient(180deg,#FFFDF6,#EFE3C6);color:#24364F;box-shadow:inset 0 -4px 0 #CDB88B,0 4px 0 rgba(0,0,0,.25)}
 .sdk.done{opacity:.35}.sdk.era{background:linear-gradient(180deg,#F2E3DF,#DCC4BD);color:#8A3B2E}
 .sdk.hinted{box-shadow:inset 0 0 0 4px #FFC83D,0 4px 0 rgba(0,0,0,.25);animation:ready 1s infinite}

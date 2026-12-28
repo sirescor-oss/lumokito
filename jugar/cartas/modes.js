@@ -95,9 +95,11 @@ const deck40=()=>SUITS.flatMap(s=>RANKS.map(r=>({s,r,id:s+r})));
 const RO=[1,2,3,4,5,6,7,10,11,12],ROI=Object.fromEntries(RO.map((r,i)=>[r,i]));
 const sortH=h=>h.sort((a,b)=>SUITS.indexOf(a.s)-SUITS.indexOf(b.s)||ROI[a.r]-ROI[b.r]);
 /* mano en abanico: las cartas se solapan si no caben */
-function fitHand(){const h=$('hand');const bs=[...h.children];if(!bs.length)return;bs.forEach(b=>b.style.marginLeft='');
-  const W=h.clientWidth,cw=bs[0].getBoundingClientRect().width,gap=8,n=bs.length;const need=n*cw+(n-1)*gap;
-  if(need>W){const ov=(need-W)/(n-1)+gap;bs.forEach((b,i)=>{if(i)b.style.marginLeft=(-ov+gap)+'px'})}}
+function fitHand(){const h=$('hand');const bs=[...h.children];if(!bs.length)return;bs.forEach(b=>{b.style.marginLeft='';b.style.rotate='';b.style.marginTop=''});
+  const W=h.clientWidth-8,cw=bs[0].getBoundingClientRect().width,gap=8,n=bs.length;const need=n*cw+(n-1)*gap;
+  if(need>W){const ov=(need-W)/(n-1)+gap;bs.forEach((b,i)=>{if(i)b.style.marginLeft=(-ov+gap)+'px'})}
+  /* abanico: giro suave y arco, como una mano de cartas real */
+  if(n>1)bs.forEach((b,i)=>{const k=i-(n-1)/2,st=Math.min(5,24/n);b.style.rotate=(k*st).toFixed(1)+'deg';b.style.marginTop=(Math.abs(k)*Math.abs(k)*1.6).toFixed(0)+'px'})}
 window.addEventListener('resize',()=>{if(G&&G.mode&&!$('vPlay').hidden)fitHand()});
 function scoreBar(extra){return `<span>${t('you')} <b>${G.myPts}</b></span>${extra||''}<span>🦉 <b>${G.aiPts}</b></span>`}
 function handBtns(list,canFn,clsFn){const mt=myTurn();$('hand').classList.toggle('turn',mt);$('hand').classList.toggle('many',list.length>5);

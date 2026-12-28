@@ -61,7 +61,7 @@ const s=document.createElement('style');s.textContent=`
 #vPlay[data-mode="series"] .score{background:linear-gradient(180deg,#E58A2E,#C26A14);box-shadow:0 3px 0 #8A4A0A;color:#fff}
 body:has(#vPlay[data-mode="series"]:not([hidden])){background:#FBF1DF}
 @media (prefers-color-scheme:dark){body:has(#vPlay[data-mode="series"]:not([hidden])){background:#221A0E}}
-.se{width:min(100%,540px);margin:0 auto}
+.se{width:min(100%,880px);margin:0 auto}
 #vPlay[data-mode="series"] .ndots i{background:rgba(120,70,10,.18);box-shadow:inset 0 0 0 2px rgba(120,70,10,.25)}
 #vPlay[data-mode="series"] .ndots i.y{background:#3FBF74}#vPlay[data-mode="series"] .ndots i.o{background:#E5574A}#vPlay[data-mode="series"] .ndots i.c{background:#fff}
 .serow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 0;margin:18px 0 8px}

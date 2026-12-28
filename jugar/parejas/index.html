@@ -2998,7 +2998,7 @@ function fitBoard(){
     return;
   }
   /* columnas que dan las cartas más grandes en esta pantalla (en móvil en vertical suelen ser menos columnas y cartas más altas) */
-  const n=total*2,W=Math.min(560,board.parentElement.clientWidth),availAll=avail+gap*(rows-1)+24;
+  const n=total*2,W=Math.min(760,board.parentElement.clientWidth),availAll=avail+gap*(rows-1)+24;
   let best=null;
   for(let c=2;c<=Math.max(2,S.cols);c++){
     const r=Math.ceil(n/c),cw=(W-pad-gap*(c-1))/c,ch=(availAll-gap*(r-1))/r;
@@ -3012,7 +3012,7 @@ function fitBoard(){
   /* si sobra ancho, cartas un poco más anchas (hasta cuadradas) para que se lean bien los nombres */
   const cardW=Math.min(cardH,Math.max(cardH*.68,(W-pad-gap*(cols-1))/cols));
   board.style.setProperty('--ar',(cardW/cardH).toFixed(3));
-  board.style.maxWidth=Math.min(560,Math.round(cardW*cols+gap*(cols-1)+pad))+'px';
+  board.style.maxWidth=Math.min(760,Math.round(cardW*cols+gap*(cols-1)+pad))+'px';
   requestAnimationFrame(fitLabels);
 }
 /* Nombres largos (Bonhomme de neige, Briefkasten…): primero en dos líneas y, si hace falta, un poco más pequeños */

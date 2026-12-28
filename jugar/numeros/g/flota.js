@@ -128,7 +128,7 @@ const FL={
 MODES.flota=FL;
 const s=document.createElement('style');s.textContent=`
 @media (min-aspect-ratio:1/1),(min-width:700px){.fwrap{display:grid!important;grid-template-columns:auto auto;column-gap:16px;row-gap:6px;align-items:end;width:auto!important;--sm:clamp(90px,calc(var(--room) * .38),170px)!important}.fwrap>.flab:first-child{grid-column:1/3}.fbig{grid-column:1;grid-row:2;width:min(calc(max(250px,var(--room)) - 80px),560px,calc(100vw - var(--sm) - 110px),calc(100cqw - var(--sm) - 40px))}.fbot{grid-column:2;grid-row:2;flex-direction:column;align-items:flex-start!important}}
-.fwrap{--sm:clamp(84px,calc(var(--room) * .22),150px);width:min(100%,calc(max(250px,var(--room)) - var(--sm) - 72px),560px);display:flex;flex-direction:column;gap:6px}
+.fwrap{--sm:clamp(84px,calc(var(--room) * .22),150px);width:min(100%,calc(max(250px,var(--room)) - var(--sm) - 72px),880px);display:flex;flex-direction:column;gap:6px}
 .flab{color:#fff;font-weight:800;font-size:.85em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fs{color:#9ED3FF;letter-spacing:-2px;font-size:.9em}.fs.dead{color:#FF6B6B;text-decoration:line-through}
 .fbig{min-height:0;min-width:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:2px;aspect-ratio:1;padding:5px;border-radius:12px;background:linear-gradient(160deg,#1E6FB8,#0F4C8A);box-shadow:inset 0 0 0 3px #0A3766,0 6px 0 #0A3766,0 12px 20px rgba(0,0,0,.35)}

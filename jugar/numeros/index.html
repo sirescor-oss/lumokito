@@ -261,6 +261,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dice.can{animation:ready 1.2s ease-in-out infinite;box-shadow:0 0 0 4px #FFE58A,0 5px 0 rgba(0,0,0,.25)}
 .app:has(#vPlay:not([hidden])) #topStreak{display:none}
 </style>
+<style id="maxboard">
+/* pantalla de juego al máximo: el tablero ocupa todo el ancho y el alto libre; pista y ayuda dentro de la mesa */
+.app:has(#vPlay:not([hidden])){padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+#vPlay{height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(480px*var(--z));gap:6px;padding-top:4px}
+#vPlay #table{flex:1 1 0;min-height:0;padding:8px 6px 8px;border-radius:22px;box-shadow:inset 0 0 0 4px #7A4A2A,inset 0 0 0 6px #A9713F,0 5px 0 rgba(0,0,0,.15)}
+#vPlay #table .rival{min-height:0}
+#vPlay .board{flex:1 1 0}
+#vPlay #table .turn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);margin:0}
+#vPlay #table .acts{justify-content:space-between;padding:0 2px}#vPlay #table .acts .link{color:#fff;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 12px}
+#vPlay #table .hintb{padding:8px 14px;font-size:calc(16px*var(--z))}
+#vPlay{--tilt:7deg}
+#vPlay[data-mode="calculo"] .nopts,#vPlay[data-mode="series"] .nopts,#vPlay[data-mode="balanza"] .nopts{width:min(100%,640px);gap:14px}
+#vPlay[data-mode="calculo"] .nopt{padding:clamp(18px,4.2vh,40px) 8px;font-size:calc(46px*var(--z))}
+#vPlay[data-mode="calculo"] .clq{font-size:calc(70px*var(--z));margin:clamp(10px,4vh,40px) 0 clamp(6px,2vh,24px)}
+@media (min-width:1000px){#vPlay.play{display:flex!important;flex-direction:column}#vPlay.play>*{grid-column:auto}}
+@media (min-aspect-ratio:1/1) and (min-width:900px){#vPlay{height:calc(100dvh - 24px)}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -292,10 +309,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="board" id="board"></div>
       <div class="macts" id="mActs" hidden></div>
       <div class="score" id="score"></div>
+      <p class="turn" id="turn" aria-live="polite"></p>
+      <div class="hand" id="hand"></div>
+      <div class="acts"><button class="hintb" id="bHint"></button><button class="link" id="bHow">❓</button></div>
     </div>
-    <p class="turn" id="turn" aria-live="polite"></p>
-    <div class="hand" id="hand"></div>
-    <div class="acts"><button class="hintb" id="bHint"></button><button class="link" id="bHow">❓</button></div>
   </section>
 </div>
 <div id="ovs"></div>

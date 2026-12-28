@@ -77,7 +77,7 @@ const BG={
 };
 MODES.backgammon=BG;
 const s=document.createElement('style');s.textContent=`
-.bgb{display:grid;grid-template-columns:1fr 8% 1fr 11%;width:min(100%,720px);aspect-ratio:1.25;padding:6px;gap:4px;box-sizing:border-box;border-radius:14px;background:#5A3214;box-shadow:inset 0 0 0 3px #3A1F0B,0 8px 0 #3A1F0B,0 14px 22px rgba(0,0,0,.4)}
+.bgb{display:grid;grid-template-columns:1fr 8% 1fr 11%;width:min(100%,880px);aspect-ratio:1.25;padding:6px;gap:4px;box-sizing:border-box;border-radius:14px;background:#5A3214;box-shadow:inset 0 0 0 3px #3A1F0B,0 8px 0 #3A1F0B,0 14px 22px rgba(0,0,0,.4)}
 .bgh{display:grid;grid-template-rows:1fr 1fr;gap:10%;background:linear-gradient(160deg,#2E7D4F,#1F5E3A);border-radius:8px;padding:4px;box-shadow:inset 0 0 8px rgba(0,0,0,.4)}
 .bgrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;min-height:0}
 .bgp{border:0;padding:0;background:none;position:relative;display:flex;flex-direction:column;align-items:center;min-height:0}

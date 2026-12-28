@@ -72,7 +72,7 @@ const MO={
 };
 MODES.molino=MO;
 const s=document.createElement('style');s.textContent=`
-.mwrap{width:min(100%,calc(max(250px,var(--room)) - 45px),520px);display:flex;flex-direction:column;gap:8px;align-items:center}
+.mwrap{width:min(100%,calc(max(250px,var(--room)) - 45px),880px);display:flex;flex-direction:column;gap:8px;align-items:center}
 .mboard{position:relative;width:100%;aspect-ratio:1;border-radius:16px;background:linear-gradient(135deg,#D9A867,#B9824A);box-shadow:inset 0 0 0 4px #7A4A22,inset 0 0 20px rgba(0,0,0,.3),0 8px 0 #6B3E1C,0 14px 22px rgba(0,0,0,.35);padding:7%;box-sizing:border-box}
 .mlines{position:absolute;inset:7%;width:86%;height:86%;overflow:visible}.mlines rect,.mlines path{fill:none;stroke:#5A3214;stroke-width:.07;stroke-linecap:round}
 .mpt{position:absolute;transform:translate(-50%,-50%);width:13%;height:13%;margin:0;border:0;padding:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center}

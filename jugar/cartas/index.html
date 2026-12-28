@@ -183,6 +183,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (min-width:700px){.card{width:calc(96px*var(--z));height:calc(144px*var(--z))}}
 .aihand .card.small{width:calc(40px*var(--z));height:calc(60px*var(--z));margin-left:-6px}
 .memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.memo .card{width:100%;height:auto;aspect-ratio:2/3}.memo .card.gone{opacity:.25;filter:grayscale(1)}
+
+/* baraja española: marco con cortes por palo y símbolos repartidos */
+.card.sp{display:block}
+.card.sp .frm{position:absolute;inset:11% 9%;border:1.5px solid rgba(45,30,30,.7);border-radius:2px;pointer-events:none}
+.card.sp .cut{position:absolute;top:calc(11% - 3px);width:8%;height:6px;background:#FFFDF6}.card.sp .cut.bt{top:auto;bottom:calc(11% - 3px)}
+.card.sp .cr{background:#FFFDF6;padding:0 2px;z-index:1}
+.card.sp .tl{left:3px;top:3px}.card.sp .br{right:3px;bottom:3px}
+.card.sp .pips{position:absolute;inset:15% 13%}
+.card.sp .pip{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:block}.card.sp .pip svg,.card.sp .fsuit svg,.card.sp .suit svg{width:100%;height:100%;display:block}
+.card.sp .suit{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.card.sp .fig{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:calc(36px*var(--z));line-height:1}
+.card.sp .fsuit{position:absolute;left:66%;top:70%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.card.sp.small .frm,.card.sp.small .cut,.card.sp.small .pips{display:none}.card.sp.small .suit{display:block}
+.card.sp.small .fig{font-size:calc(18px*var(--z));top:40%}.card.sp.small .fsuit{width:40%}
+.hand.many .card.sp .fig{font-size:calc(28px*var(--z))}
+.memo .card.sp .cr{font-size:calc(13px*var(--z))}
+
+/* mesa grande: tus cartas, el turno y la pista van dentro del tapete */
+#vPlay{height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(520px*var(--z))}
+#vPlay .table{flex:1 1 0;min-height:0;padding:12px 10px 10px}
+.table .turn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.table .hand{margin-top:0;padding:4px 0 2px;min-height:calc(130px*var(--z))}
+.table .acts{justify-content:space-between}.table .acts .link{color:#fff;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 12px}
+.table .hintb{padding:9px 14px;font-size:calc(17px*var(--z))}
+.table .mid .card:not(.small):not(.back){width:calc(92px*var(--z));height:calc(138px*var(--z))}.table .pile .card.back{width:calc(66px*var(--z));height:calc(99px*var(--z))}
+.table .aihand .card.back{width:calc(46px*var(--z));height:calc(69px*var(--z));margin-left:-14px}
+.table .aihand .card.back:first-child{margin-left:0}
+.table .hand:not(.many) .cbtn:first-child:not(:only-child){rotate:-6deg;margin-top:10px}.table .hand:not(.many) .cbtn:last-child:not(:only-child){rotate:6deg;margin-top:10px}
+[data-mode="tute"] .table .aihand .card.back,[data-mode="chinchon"] .table .aihand .card.back{width:calc(40px*var(--z));height:calc(60px*var(--z));margin-left:-28px}
+[data-mode="tute"] .table .aihand .card.back:first-child,[data-mode="chinchon"] .table .aihand .card.back:first-child{margin-left:0}
+.table .mid .card.small{width:calc(64px*var(--z));height:calc(96px*var(--z))}
+.deck>.pile:first-child,.pilebtn .pile{margin-left:0}
+.table .hand .card{width:auto;height:clamp(calc(118px*var(--z)),19vh,230px);aspect-ratio:2/3}
+.table .hand.many .card{height:clamp(calc(96px*var(--z)),15.5vh,190px)}
+.table .mid .card:not(.small):not(.back){width:auto;height:clamp(calc(110px*var(--z)),17vh,210px);aspect-ratio:2/3}
+@media (min-width:700px) and (min-height:900px){.table .card .cr{font-size:calc(26px*var(--z))}.card.sp .fig{font-size:calc(52px*var(--z))}.table .aihand .card.back{width:calc(60px*var(--z));height:calc(90px*var(--z))}}
+[data-mode="escoba"] .table .mid .card.small{width:auto;height:clamp(calc(92px*var(--z)),13.5vh,170px);aspect-ratio:2/3}
+[data-mode="escoba"] .table .mid .card.sp.small .frm,[data-mode="escoba"] .table .mid .card.sp.small .cut,[data-mode="escoba"] .table .mid .card.sp.small .pips{display:block}[data-mode="escoba"] .table .mid .card.sp.small .suit{display:none}
+.table .hand{gap:6px}
+@media (min-width:1000px){#vPlay.play{display:flex!important;flex-direction:column}#vPlay.play>*{grid-column:auto}}
 /* tute y chinchón */
 .hand.many{gap:8px;justify-content:center}
 .hand.many .card{width:calc(66px*var(--z));height:calc(99px*var(--z))}
@@ -260,10 +300,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="mid"><div class="deck" id="deck"></div><div class="trick" id="trick"></div></div>
       <div class="macts" id="mActs" hidden></div>
       <div class="score" id="score"></div>
+      <p class="turn" id="turn" aria-live="polite"></p>
+      <div class="hand" id="hand"></div>
+      <div class="acts"><button class="hintb" id="bHint"></button><button class="link" id="bHow">❓</button></div>
     </div>
-    <p class="turn" id="turn" aria-live="polite"></p>
-    <div class="hand" id="hand"></div>
-    <div class="acts"><button class="hintb" id="bHint"></button><button class="link" id="bHow">❓</button></div>
   </section>
 </div>
 <div id="ovs"></div>

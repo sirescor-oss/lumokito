@@ -61,7 +61,7 @@ const MJ={
 };
 MODES.mahjong=MJ;
 const s=document.createElement('style');s.textContent=`
-.mjb{position:relative;width:min(96%,calc((max(250px,var(--room)) - 72px) * var(--mx) / var(--my) * .75),640px);aspect-ratio:calc(var(--mx) * .75)/var(--my);margin:12px 0 0 12px}
+.mjb{position:relative;width:min(96%,calc((max(250px,var(--room)) - 72px) * var(--mx) / var(--my) * .75),880px);aspect-ratio:calc(var(--mx) * .75)/var(--my);margin:12px 0 0 12px}
 .mjt{position:absolute;width:calc(2/var(--mx)*100%);height:calc(2/var(--my)*100%);border:0;padding:0;border-radius:7px;background:linear-gradient(160deg,#FFFDF4,#F1E8D2);box-shadow:inset 0 0 0 1px #D8CBA8,3px 4px 0 #CDBE98,4px 6px 0 #9E8E68,5px 8px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .3s}
 .mjt span{font-size:min(6vw,4vh,30px);filter:saturate(1.1)}
 .mjt:not(.free){filter:brightness(.82)}.mjt.free{cursor:pointer}
