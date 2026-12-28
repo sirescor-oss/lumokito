@@ -29,7 +29,7 @@ const POW_COST=[60,150,250];
 
 /* —— adaptador: los 4 juegos con extras.js comparten get/put; Mesa de Parejas trae el suyo (window.SHOP_A) —— */
 const A=window.SHOP_A||{
- lang:()=>window.LANG||'es',
+ lang:()=>{try{if(typeof LANG!=='undefined'&&LANG)return LANG}catch(e){}return window.LANG||'es'},
  get:(k,d)=>get(k,d),put:(k,v)=>put(k,v),
  earned:()=>get('stars',0),
  hints:()=>(typeof hints==='function'?hints():get('hints',3)),addHints:n=>put('hints',(typeof hints==='function'?hints():get('hints',3))+n),

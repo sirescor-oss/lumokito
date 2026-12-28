@@ -42,11 +42,11 @@ function tapTile(id){if(G.over)return;const t2=G.tiles.find(t=>t.id===id);if(!t2
  if(!G.op){G.selA=id;BX.pick();render();return}
  if(id===G.selA){G.op=null;render();return}
  const A=G.tiles.find(t=>t.id===G.selA);const r=calc(A.v,G.op,t2.v);
- if(r==null){BX.snd('buzz');G.flash=id;say(G.op==='÷'?x('nodiv')||NUM.pick(NUM.tx('bad')):NUM.pick(NUM.tx('bad')));render();setTimeout(()=>{if(G){G.flash=null;render()}},450);return}
+ if(r==null){BX.snd('buzz');G.flash=id;say(G.op==='÷'?x('nodiv')||NUM.pick(NUM.tx('wbad')):NUM.pick(NUM.tx('wbad')));render();setTimeout(()=>{if(G){G.flash=null;render()}},450);return}
  pushHist();const at=G.tiles.indexOf(A);G.tiles=G.tiles.filter(t=>t.id!==A.id&&t.id!==t2.id);const nt={id:G.nextId++,v:r,made:`${A.v} ${G.op} ${t2.v}`};G.tiles.splice(Math.min(at,G.tiles.length),0,nt);
  G.steps++;G.selA=nt.id;G.op=null;G.hintMove=null;G.fresh=false;BX.snd('merge');G.pop=nt.id;
  if(r===G.target){win();return}
- if(G.tiles.length===1){say(NUM.pick(NUM.tx('bad')))}
+ if(G.tiles.length===1){say(NUM.pick(NUM.tx('wbad')))}
  render()}
 function win(){G.selA=null;render();BX.pop('🎯');vib();const st=G.hintsUsed?1:G.steps<=G.path.length?3:2;BX.finish('win',`🎯 ${G.target} · ${G.steps} ✦`,st)}
 function giveUp(){if(G.over)return;const s=solve(G.tiles.map(t=>t.v),G.target)||G.path;G.shown=s;BX.finish('lose',`${NUM.tx('sol')} ${s.map(p=>`${p[0]} ${p[1]} ${p[2]} = ${p[3]}`).join(' · ')}`)}
