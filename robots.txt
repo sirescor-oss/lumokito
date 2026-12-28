@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /jugar/
 Sitemap: https://lumokito.com/sitemap.xml
+
+#DaumWebMasterTool:0a52e4e55ba3e60584b6788f52897f21dd33a408d0b6bab93962143dd6e602bc:i3Hu0ijEVrd9Rc8kwQ372g==
