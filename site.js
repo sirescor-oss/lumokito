@@ -13,7 +13,7 @@ function streak(){var d=days(),t=Math.floor(Date.now()/864e5),n=0;if(d.indexOf(t
 var L=window.LK;if(L){var D=L.daily[((L.day%L.daily.length)+L.daily.length)%L.daily.length],n=streak(),st=$('streak');
  if(st)st.textContent=n?L.tx.streak.replace('{n}',n):L.tx.streak0;
  var sh=$('share');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent(L.tx.share_msg.replace('{g}',D.n).replace('{n}',n||1));
- var go=$('dGo');if(go)go.onclick=function(){var f=document.createElement('iframe');f.src=D.u;f.title=D.n;f.setAttribute('allow','autoplay');$('dScr').appendChild(f);go.remove();var im=$('dImg');if(im)im.remove()};
+ var go=$('dGo');if(go)go.onclick=function(){if(matchMedia('(max-width:760px)').matches){location.href=D.u;return}$('daily').classList.add('playing');var f=document.createElement('iframe');f.src=D.u;f.title=D.n;f.setAttribute('allow','autoplay');$('dScr').appendChild(f);go.remove();var im=$('dImg');if(im)im.remove()};
  /* seguir jugando: última partida guardada por demo.js */
  try{var last=JSON.parse(ls.get('lk_last')||'null');if(last&&last.u){var c=$('cont');var g=L.daily.filter(function(x){return x.id===last.g})[0];c.href=last.u;if(g){$('contN').textContent=document.getElementById('contN').textContent+' · '+g.n;c.querySelector('img').src=L.icons[g.a]||c.querySelector('img').src}c.classList.add('on')}}catch(e){}}
 /* instalable */
